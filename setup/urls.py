@@ -16,8 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from rest_framework import routers
 from api_telemetria.api import viewsets 
+from rest_framework import routers, permissions
+from drf_yasg import openapi
+from drf_yasg.views import get_schema_view
+
+schema_view = get_schema_view(
+    openapi.Info(
+        title="API para telemetria de veículos agrícolas",  # Título := nome do sistema
+        default_version='v1',  # versão da API
+        description="Sistema para cadastro e controle por telemetria de frota de veículos agrícolas",  # descrição do sistema
+        terms_of_service="https://www.google.com/policies/terms/",  # se tiver um termo colocar o link
+        contact=openapi.Contact(email='contato@teste.com'),
+        license=openapi.License(name='OpenSource'),
+    ),
+    public=True,
+    permission_classes=[permissions.AllowAny],
+)
 
 route = routers.DefaultRouter()
 route.register(r'Marca', viewsets.MarcaViewSets, basename="Marca")
@@ -30,4 +45,10 @@ route.register(r'MedicaoVeiculo', viewsets.MedicaoVeiculoViewSets, basename="Med
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(route.urls))
+]
+
+urlpatterns += [
+    path('swagger.json/', schema_view.without_ui(cache_timeout=0), name='schema-json'),
+    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'), 
 ]

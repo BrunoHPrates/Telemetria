@@ -30,6 +30,15 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+MQTT = {
+    "HOST": "jaragua.lmq.cloudamqp.com",
+    "PORT": 1883,
+    "KEEPALIVE": 60,
+    "TOPIC": "dadosSensor",  # ajuste o(s) tópico(s)
+    "CLIENT_ID": "django-mqtt-worker",
+    "USERNAME": 'uijjznmu:uijjznmu',
+    "PASSWORD": 'CrvFHMO75qaCvWc78qPtaob1orOm3DUQ',
+}
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -134,3 +143,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOW_ALL_ORIGINS = True
+
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

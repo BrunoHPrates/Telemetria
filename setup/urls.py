@@ -20,6 +20,8 @@ from api_telemetria.api import viewsets
 from rest_framework import routers, permissions
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
+from django.conf.urls.static import static
+from django.conf import settings
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -41,10 +43,12 @@ route.register(r'Veiculo', viewsets.VeiculoViewSets, basename="Veiculo")
 route.register(r'UnidadeMedida', viewsets.UnidadeMedidaViewSets, basename="UnidadeMedida")
 route.register(r'Medicao', viewsets.MedicaoViewSets, basename="Medição")
 route.register(r'MedicaoVeiculo', viewsets.MedicaoVeiculoViewSets, basename="MediçãoVeiculo")
+route.register(r'MedicaoTemp', viewsets.MedicaoVeiculoTempViewSets, basename="MediçãoTemp")
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include(route.urls))
+    path('', include(route.urls)),
+    path("medicoes/importar-csv/", viewsets.ImportarMedicaoCSVViewSet.as_view(), name="importar-medicoes-csv"),
 ]
 
 urlpatterns += [
